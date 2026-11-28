@@ -1,0 +1,139 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Canteen Sensor | EARIST</title>
+
+    <link rel="stylesheet" href="./static/style.css">
+</head>
+
+<body>
+
+    <header class="topbar">
+        <div class="header-inner">
+
+            <div class="brand">
+                <div class="brand-mark">CS</div>
+                <div class="brand-text">
+                    <h2>Canteen Sensor</h2>
+                    <p>EARIST Campus Monitoring</p>
+                </div>
+            </div>
+
+            <div class="connection-pill connecting" id="connectionIndicator">
+                <span class="connection-dot"></span>
+                <span id="connectionText">Connecting to database...</span>
+            </div>
+
+        </div>
+    </header>
+
+    <main class="container">
+
+        <!-- HERO SECTION -->
+        <section class="hero">
+
+            <div class="hero-copy">
+                <span class="eyebrow">CAMPUS CANTEEN MONITORING</span>
+
+                <h1>
+                    Your canteen,
+                    <span>at a glance.</span>
+                </h1>
+
+                <p>
+                    Check available seating and see which food stalls
+                    are currently operating, all in real time.
+                </p>
+
+                <div class="hero-note">
+                    <span class="note-dot"></span>
+                    Live monitoring powered by IoT
+                </div>
+            </div>
+
+            <div class="hero-stats">
+
+                <div class="floating-stat">
+                    <div class="stat-icon">▦</div>
+                    <div>
+                        <p>Available tables</p>
+                        <h2 id="availableCount">—</h2>
+                    </div>
+                </div>
+
+                <div class="floating-stat">
+                    <div class="stat-icon">✳</div>
+                    <div>
+                        <p>Open food stalls</p>
+                        <h2 id="openCount">—</h2>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- TABLE SECTION -->
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">SEATING AREA</span>
+                    <h2>Table Availability</h2>
+                    <p>Check which tables are free or occupied.</p>
+                </div>
+
+                <span class="total-chip">
+                    <span id="tableCount">0</span> Tables
+                </span>
+            </div>
+
+            <div class="card-grid" id="tablesGrid">
+                <p class="loading-message">Waiting for Firebase data...</p>
+            </div>
+
+        </section>
+
+        <!-- STALL SECTION -->
+        <section class="dashboard-section">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-label">FOOD AREA</span>
+                    <h2>Food Stall Status</h2>
+                    <p>See which food stalls are currently open.</p>
+                </div>
+
+                <span class="total-chip">
+                    <span id="stallCount">0</span> Stalls
+                </span>
+            </div>
+
+            <div class="card-grid" id="stallsGrid">
+                <p class="loading-message">Waiting for Firebase data...</p>
+            </div>
+
+        </section>
+
+        <footer class="footer">
+            <div>
+                <strong>Canteen Sensor</strong>
+                <p>IoT-Based Canteen Monitoring System</p>
+            </div>
+
+            <div class="footer-right">
+                <span>Last sync</span>
+                <strong id="lastSync">Waiting for data</strong>
+            </div>
+        </footer>
+
+    </main>
+
+    <script type="module" src="./static/firebase.js"></script>
+
+</body>
+</html>
