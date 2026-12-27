@@ -1,0 +1,12 @@
+
+{
+  "hosting": {
+    "target": "earist",
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}

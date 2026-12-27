@@ -1,0 +1,21 @@
+{
+  "tables": {
+    "table1": {
+      "status": "available"
+    },
+    "table2": {
+      "status": "occupied"
+    },
+    "table3": {
+      "status": "available"
+    }
+  },
+  "stalls": {
+    "stall1": {
+      "status": "open"
+    },
+    "stall2": {
+      "status": "closed"
+    }
+  }
+}

@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#7A1320">
+    <meta name="description" content="Live EARIST canteen table availability and food stall status monitoring dashboard.">
+
+    <title>Canteen Sensor | EARIST</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="./static/style.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="header-inner">
+            <a class="brand" href="./" aria-label="EARIST Canteen Sensor home">
+                <span class="brand-mark">
+                    <img
+                        class="brand-logo"
+                        src="https://pbs.twimg.com/profile_images/905710903030513665/Z1csr_0-_400x400.jpg"
+                        alt="EARIST institutional seal"
+                        referrerpolicy="no-referrer"
+                    >
+                </span>
+                <span class="brand-text">
+                    <strong>Canteen Sensor</strong>
+                    <span>EARIST Campus Monitoring</span>
+                </span>
+            </a>
+
+            <div class="header-status">
+                <span class="portal-tag">CAMPUS INFORMATION SYSTEM</span>
+                <div class="connection-pill connecting" id="connectionIndicator" role="status" aria-live="polite">
+                    <span class="connection-dot"></span>
+                    <span id="connectionText">Connecting to database...</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <section class="hero" aria-labelledby="heroTitle">
+            <div class="hero-copy">
+                <span class="eyebrow">CAMPUS CANTEEN MONITORING</span>
+                <h1 id="heroTitle">Canteen <span>Availability</span></h1>
+                <p>
+                    Check available seating and see which food stalls
+                    are currently operating, all in real time.
+                </p>
+
+                <div class="hero-note">
+                    <span class="note-dot"></span>
+                    Live monitoring powered by IoT
+                </div>
+
+                <div class="freshness-banner is-connecting" id="freshnessBanner" role="status" aria-live="polite">
+                    <span class="freshness-dot"></span>
+                    <span id="freshnessMessage">Connecting to live canteen data...</span>
+                </div>
+            </div>
+
+            <div class="hero-stats" aria-label="Canteen summary">
+                <article class="floating-stat">
+                    <span class="stat-icon" aria-hidden="true">▦</span>
+                    <div class="stat-copy">
+                        <p>Available tables</p>
+                        <div class="stat-number-row">
+                            <strong id="availableCount">—</strong>
+                            <span class="stat-divider">/</span>
+                            <span class="stat-total" id="tableCount">0</span>
+                        </div>
+                        <span class="stat-caption">available / total tables</span>
+                    </div>
+                </article>
+
+                <article class="floating-stat">
+                    <span class="stat-icon" aria-hidden="true">✳</span>
+                    <div class="stat-copy">
+                        <p>Open food stalls</p>
+                        <div class="stat-number-row">
+                            <strong id="openCount">—</strong>
+                            <span class="stat-divider">/</span>
+                            <span class="stat-total" id="stallCount">0</span>
+                        </div>
+                        <span class="stat-caption">open / total stalls</span>
+                    </div>
+                </article>
+            </div>
+
+            <span class="hero-seal-watermark" aria-hidden="true">EARIST</span>
+        </section>
+
+        <section class="dashboard-section" aria-labelledby="tablesHeading">
+            <div class="section-heading">
+                <div class="section-title-group">
+                    <span class="section-label">SEATING AREA</span>
+                    <h2 id="tablesHeading">Table Availability</h2>
+                    <p>Check which tables are free or occupied.</p>
+                </div>
+
+                <div class="section-tools">
+                    <div class="filter-group" data-filter-group="tables" role="group" aria-label="Filter table availability">
+                        <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+                        <button class="filter-button" type="button" data-filter="available" aria-pressed="false">Available</button>
+                        <button class="filter-button" type="button" data-filter="occupied" aria-pressed="false">Occupied</button>
+                    </div>
+                    <span class="total-chip"><span data-count-mirror="tableCount">0</span> Tables</span>
+                </div>
+            </div>
+
+            <div class="card-grid" id="tablesGrid" aria-live="polite">
+                <article class="skeleton-card" aria-hidden="true">
+                    <div class="skeleton-top"><span class="skeleton-icon"></span><span class="skeleton-pill"></span></div>
+                    <span class="skeleton-line skeleton-line-title"></span>
+                    <span class="skeleton-line skeleton-line-copy"></span>
+                </article>
+                <article class="skeleton-card" aria-hidden="true">
+                    <div class="skeleton-top"><span class="skeleton-icon"></span><span class="skeleton-pill"></span></div>
+                    <span class="skeleton-line skeleton-line-title"></span>
+                    <span class="skeleton-line skeleton-line-copy"></span>
+                </article>
+                <article class="skeleton-card" aria-hidden="true">
+                    <div class="skeleton-top"><span class="skeleton-icon"></span><span class="skeleton-pill"></span></div>
+                    <span class="skeleton-line skeleton-line-title"></span>
+                    <span class="skeleton-line skeleton-line-copy"></span>
+                </article>
+            </div>
+            <p class="filter-empty-message" id="tablesFilterEmpty" hidden>No tables match this filter.</p>
+        </section>
+
+        <section class="dashboard-section" aria-labelledby="stallsHeading">
+            <div class="section-heading">
+                <div class="section-title-group">
+                    <span class="section-label">FOOD AREA</span>
+                    <h2 id="stallsHeading">Food Stall Status</h2>
+                    <p>See which food stalls are currently open.</p>
+                </div>
+
+                <div class="section-tools">
+                    <div class="filter-group" data-filter-group="stalls" role="group" aria-label="Filter food stall status">
+                        <button class="filter-button is-active" type="button" data-filter="all" aria-pressed="true">All</button>
+                        <button class="filter-button" type="button" data-filter="open" aria-pressed="false">Open</button>
+                        <button class="filter-button" type="button" data-filter="closed" aria-pressed="false">Closed</button>
+                    </div>
+                    <span class="total-chip"><span data-count-mirror="stallCount">0</span> Stalls</span>
+                </div>
+            </div>
+
+            <div class="card-grid" id="stallsGrid" aria-live="polite">
+                <article class="skeleton-card" aria-hidden="true">
+                    <div class="skeleton-top"><span class="skeleton-icon"></span><span class="skeleton-pill"></span></div>
+                    <span class="skeleton-line skeleton-line-title"></span>
+                    <span class="skeleton-line skeleton-line-copy"></span>
+                </article>
+                <article class="skeleton-card" aria-hidden="true">
+                    <div class="skeleton-top"><span class="skeleton-icon"></span><span class="skeleton-pill"></span></div>
+                    <span class="skeleton-line skeleton-line-title"></span>
+                    <span class="skeleton-line skeleton-line-copy"></span>
+                </article>
+            </div>
+            <p class="filter-empty-message" id="stallsFilterEmpty" hidden>No food stalls match this filter.</p>
+        </section>
+
+        <footer class="footer">
+            <div class="footer-brand">
+                <span class="footer-seal" aria-hidden="true">E</span>
+                <div>
+                    <strong>Canteen Sensor</strong>
+                    <p>IoT-Based Canteen Monitoring System</p>
+                </div>
+            </div>
+
+            <div class="footer-right">
+                <span class="last-sync-label">Last sync</span>
+                <strong id="lastSync">Waiting for data</strong>
+                <span class="footer-note">EARIST Campus Monitoring</span>
+            </div>
+        </footer>
+    </main>
+
+    <!-- UI-only helpers: filtering, count mirrors, and freshness cues. -->
+    <script>
+        (() => {
+            "use strict";
+
+            const filterConfigs = [
+                {
+                    name: "tables",
+                    grid: document.getElementById("tablesGrid"),
+                    controls: document.querySelector('[data-filter-group="tables"]'),
+                    emptyMessage: document.getElementById("tablesFilterEmpty"),
+                    validFilters: ["all", "available", "occupied"]
+                },
+                {
+                    name: "stalls",
+                    grid: document.getElementById("stallsGrid"),
+                    controls: document.querySelector('[data-filter-group="stalls"]'),
+                    emptyMessage: document.getElementById("stallsFilterEmpty"),
+                    validFilters: ["all", "open", "closed"]
+                }
+            ];
+
+            function applyFilter(config) {
+                if (!config.grid) return;
+
+                const cards = Array.from(config.grid.querySelectorAll(".status-card"));
+                let visibleCount = 0;
+
+                cards.forEach((card) => {
+                    const pill = card.querySelector(".status-pill");
+                    const matches = config.activeFilter === "all" ||
+                        (pill && pill.classList.contains(config.activeFilter));
+
+                    card.hidden = !matches;
+                    if (matches) visibleCount += 1;
+                });
+
+                const firebaseHasEmptyState = Boolean(
+                    config.grid.querySelector(".empty-message, .loading-message")
+                );
+
+                if (config.emptyMessage) {
+                    config.emptyMessage.hidden = !(
+                        cards.length > 0 && visibleCount === 0 && !firebaseHasEmptyState
+                    );
+                }
+            }
+
+            filterConfigs.forEach((config) => {
+                config.activeFilter = "all";
+                if (!config.grid || !config.controls) return;
+
+                config.controls.querySelectorAll("[data-filter]").forEach((button) => {
+                    button.addEventListener("click", () => {
+                        const selectedFilter = button.dataset.filter;
+                        if (!config.validFilters.includes(selectedFilter)) return;
+
+                        config.activeFilter = selectedFilter;
+                        config.controls.querySelectorAll("[data-filter]").forEach((item) => {
+                            const isActive = item === button;
+                            item.classList.toggle("is-active", isActive);
+                            item.setAttribute("aria-pressed", String(isActive));
+                        });
+
+                        applyFilter(config);
+                    });
+                });
+
+                // Firebase replaces grid.innerHTML when new data arrives.
+                // Reapply the selected filter after each rendered update.
+                const gridObserver = new MutationObserver(() => applyFilter(config));
+                gridObserver.observe(config.grid, { childList: true, subtree: true });
+                applyFilter(config);
+            });
+
+            // Mirror Firebase's existing total-count elements in the section chips.
+            ["tableCount", "stallCount"].forEach((sourceId) => {
+                const source = document.getElementById(sourceId);
+                if (!source) return;
+
+                const updateMirrors = () => {
+                    document.querySelectorAll(`[data-count-mirror="${sourceId}"]`).forEach((mirror) => {
+                        mirror.textContent = source.textContent;
+                    });
+                };
+
+                new MutationObserver(updateMirrors).observe(source, {
+                    childList: true,
+                    characterData: true,
+                    subtree: true
+                });
+                updateMirrors();
+            });
+
+            // Freshness is based on the existing #lastSync text written by firebase.js.
+            // It is a snapshot-age cue, not a separate Firebase connectivity test.
+            const connectionIndicator = document.getElementById("connectionIndicator");
+            const lastSync = document.getElementById("lastSync");
+            const freshnessBanner = document.getElementById("freshnessBanner");
+            const freshnessMessage = document.getElementById("freshnessMessage");
+            const STALE_AFTER_MS = 5 * 60 * 1000;
+            let lastSyncAt = 0;
+
+            function updateFreshness() {
+                if (!connectionIndicator || !freshnessBanner || !freshnessMessage) return;
+
+                const isOffline = connectionIndicator.classList.contains("offline");
+                const isConnecting = connectionIndicator.classList.contains("connecting");
+                const isStale = lastSyncAt > 0 && (Date.now() - lastSyncAt) >= STALE_AFTER_MS;
+
+                document.body.classList.toggle("connection-offline", isOffline);
+                document.body.classList.toggle("connection-connecting", isConnecting);
+                document.body.classList.toggle("data-stale", isStale && !isOffline && !isConnecting);
+
+                freshnessBanner.classList.remove("is-live", "is-connecting", "is-offline", "is-stale");
+
+                if (isOffline) {
+                    freshnessBanner.classList.add("is-offline");
+                    freshnessMessage.textContent = "Connection error — displayed statuses may be outdated.";
+                } else if (isConnecting) {
+                    freshnessBanner.classList.add("is-connecting");
+                    freshnessMessage.textContent = "Connecting to live canteen data...";
+                } else if (isStale) {
+                    freshnessBanner.classList.add("is-stale");
+                    freshnessMessage.textContent = "No new database snapshot in 5 minutes. Statuses may simply be unchanged.";
+                } else if (lastSyncAt > 0) {
+                    freshnessBanner.classList.add("is-live");
+                    freshnessMessage.textContent = "Database data received. Live monitoring is active.";
+                } else {
+                    freshnessBanner.classList.add("is-connecting");
+                    freshnessMessage.textContent = "Waiting for the first database update...";
+                }
+            }
+
+            if (connectionIndicator) {
+                new MutationObserver(updateFreshness).observe(connectionIndicator, {
+                    attributes: true,
+                    attributeFilter: ["class"]
+                });
+            }
+
+            if (lastSync) {
+                new MutationObserver(() => {
+                    const value = lastSync.textContent.trim();
+                    if (value && value !== "Waiting for data") {
+                        lastSyncAt = Date.now();
+                    }
+                    updateFreshness();
+                }).observe(lastSync, {
+                    childList: true,
+                    characterData: true,
+                    subtree: true
+                });
+            }
+
+            updateFreshness();
+            window.setInterval(updateFreshness, 15000);
+        })();
+    </script>
+
+    <script type="module" src="./static/firebase.js"></script>
+</body>
+</html>
